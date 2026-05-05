@@ -258,7 +258,38 @@ GROUP BY Rural_o_Urbano;
 
 
 
--- EJERCICIO 5 (Desafío):
+-- EJERCICIO 5:
+-- Calcula para cada accidente el "tiempo de respuesta" en minutos.
+-- Tiempo de respuesta = (Hora_Llegada * 60 + Minuto_Llegada)
+--                      - (Hora_Notificacion * 60 + Minuto_Notificacion)
+-- Muestra estado, ciudad, muertes, y el tiempo de respuesta.
+-- Filtra solo los que tienen tiempos válidos (excluyendo Hora = 99).
+-- Ordena por tiempo de respuesta descendente. Limita a 20.
+-- (Pista: WHERE Hora_Notificacion != 99 AND Hora_Llegada != 99)
+
+
+
+-- EJERCICIO 6:
+-- Clasifica las calles en categorías según el tipo de ruta:
+--   Ruta 1 → 'Interstate'
+--   Ruta 2 → 'US Highway'
+--   Ruta 3 → 'State Highway'
+--   Ruta 4 → 'County Road'
+--   Todo lo demás → 'Otra'
+-- Muestra la categoría, total de accidentes, total de muertes y
+-- el promedio de muertes. Ordena por total de accidentes DESC.
+
+
+
+-- EJERCICIO 7:
+-- Muestra los valores DISTINTOS de la columna Tipo_de_Accidente.
+-- Luego, para cada tipo, muestra cuántos accidentes hay y qué
+-- porcentaje del total representan. Ordena por porcentaje DESC.
+-- (Pista: ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) FROM accidentes), 2))
+
+
+
+-- EJERCICIO 8 (Desafío):
 -- Crea un resumen que muestre, para cada estado con más de 500 accidentes:
 -- - Nombre del estado
 -- - Total de accidentes

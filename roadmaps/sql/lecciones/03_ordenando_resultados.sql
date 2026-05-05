@@ -139,6 +139,35 @@ LIMIT 30;
 
 
 
+-- EJERCICIO 5:
+-- Muestra los 10 accidentes con más personas involucradas (columna Personas).
+-- Muestra estado, ciudad, Personas, Muertes y Causa_del_Accidente.
+-- Ordena por Personas de mayor a menor.
+
+
+
+-- EJERCICIO 6:
+-- Muestra los accidentes en zonas rurales (Rural_o_Urbano = 'Rural')
+-- ordenados por muertes de mayor a menor. Limita a 15.
+-- Muestra estado, calle, nombre de ruta, muertes y clima.
+
+
+
+-- EJERCICIO 7:
+-- Ordena TODOS los accidentes por estado (A-Z), luego por mes (1-12),
+-- y luego por día (1-31). Limita a 30.
+-- Así verás los accidentes en orden cronológico dentro de cada estado.
+-- (Pista: ORDER BY Nombre_de_Estado ASC, Mes ASC, Dia ASC)
+
+
+
+-- EJERCICIO 8 (Desafío):
+-- ¿Cuáles son los 20 accidentes con más peatones involucrados?
+-- Muestra estado, ciudad, peatones, personas y muertes.
+-- Si hay empate en peatones, ordena por muertes de mayor a menor.
+
+
+
 -- ============================================================================
 -- 📝 RESUMEN
 -- ============================================================================

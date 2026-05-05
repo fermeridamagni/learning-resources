@@ -141,11 +141,38 @@ SELECT COUNT(*) FROM accidentes;
 
 
 -- EJERCICIO 4:
+-- Muestra los primeros 15 accidentes donde la condición de luz era
+-- "Daylight" (de día). Muestra estado, ciudad, hora y muertes.
+
+
+
+-- EJERCICIO 5:
+-- ¿Cuántos accidentes involucraron al menos 1 peatón? (Peatones >= 1)
+-- (Pista: usa COUNT(*) con WHERE)
+
+
+
+-- EJERCICIO 6:
+-- Muestra los accidentes que ocurrieron exactamente a las 12:00
+-- (Hora = 12 y Minuto = 0). Muestra estado, ciudad y muertes.
+-- Limita a 10 resultados.
+-- (Pista: puedes usar AND para combinar dos condiciones.
+--  Lo veremos más en la lección 06, pero inténtalo)
+
+
+
+-- EJERCICIO 7:
+-- Muestra los accidentes donde la causa fue "Pedestrian" (peatón).
+-- Muestra estado, ciudad, hora, luz y muertes. Limita a 20.
+-- (Pista: Causa_del_Accidente = 'Pedestrian')
+
+
+
+-- EJERCICIO 8 (Desafío):
 -- Muestra los accidentes donde hubo exactamente 0 peatones involucrados
 -- pero más de 2 vehículos automotores. Muestra estado, ciudad, peatones,
--- vehiculos_automotores y muertes. Limita a 15.
--- (Pista: para este ejercicio adelantado, puedes usar AND entre condiciones.
---  Lo veremos en detalle en la lección 06, pero inténtalo:
+-- Vehiculos_automotores y muertes. Limita a 15.
+-- (Pista: usa AND entre condiciones:
 --  WHERE Peatones = 0 AND Vehiculos_automotores > 2)
 
 

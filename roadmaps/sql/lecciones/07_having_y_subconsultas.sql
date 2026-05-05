@@ -222,10 +222,37 @@ LIMIT 15;
 
 
 
--- EJERCICIO 5 (Desafío):
+-- EJERCICIO 5:
+-- ¿Qué tipos de ruta (Nombre_Ruta) tienen más de 2000 accidentes?
+-- Muestra nombre de ruta, total accidentes, total muertes y
+-- promedio de muertes. Ordena por total de muertes descendente.
+
+
+
+-- EJERCICIO 6:
+-- Muestra los accidentes que ocurrieron en el mes con más muertes.
+-- Usa una subconsulta para encontrar ese mes primero.
+-- Muestra estado, ciudad, día, hora y muertes. Limita a 20.
+-- (Pista: WHERE Mes = (SELECT Mes FROM accidentes GROUP BY Mes
+--   ORDER BY SUM(Muertes) DESC LIMIT 1))
+
+
+
+-- EJERCICIO 7:
+-- ¿Qué estados tienen más de 100 accidentes con peatones (Peatones >= 1)?
+-- Muestra estado, total accidentes con peatones y total de muertes
+-- en esos accidentes. Ordena por total descendente.
+-- (Pista: usa WHERE Peatones >= 1 ANTES de GROUP BY, y HAVING después)
+
+
+
+-- EJERCICIO 8 (Desafío):
 -- Encuentra los accidentes en California que ocurrieron en horas 
--- donde el promedio general de muertes (todas los estados) es mayor a 1.1.
+-- donde el promedio general de muertes (todos los estados) es mayor a 1.1.
 -- Primero averigua qué horas son esas, luego úsalas como filtro.
+-- Muestra ciudad, hora, muertes y causa. Ordena por muertes DESC.
+-- (Pista: WHERE Hora IN (SELECT Hora FROM accidentes GROUP BY Hora
+--   HAVING AVG(Muertes) > 1.1))
 
 
 

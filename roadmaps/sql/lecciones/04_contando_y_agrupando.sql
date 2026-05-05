@@ -172,7 +172,28 @@ LIMIT 10;
 
 
 
--- EJERCICIO 5 (Desafío):
+-- EJERCICIO 5:
+-- ¿Cuántos accidentes hay por cada dueño de calle (Dueno_Calle)?
+-- Ordena de mayor a menor.
+-- ¿Quién es responsable de más calles con accidentes fatales?
+
+
+
+-- EJERCICIO 6:
+-- Cuenta los accidentes por mes (Mes), pero solo para el estado
+-- de California. Ordena por número de mes ascendente.
+-- (Pista: usa WHERE antes de GROUP BY)
+
+
+
+-- EJERCICIO 7:
+-- ¿Cuántos accidentes hay por cada combinación de Rural_o_Urbano
+-- y Nombre_Ruta? Ordena por total de mayor a menor.
+-- (Pista: GROUP BY Rural_o_Urbano, Nombre_Ruta)
+
+
+
+-- EJERCICIO 8 (Desafío):
 -- ¿Cuántos accidentes hay por cada combinación de Clima y Luz?
 -- Por ejemplo: "Clear" + "Daylight", "Rain" + "Dark - Not Lighted", etc.
 -- Ordena por total de mayor a menor. Muestra los 15 primeros.

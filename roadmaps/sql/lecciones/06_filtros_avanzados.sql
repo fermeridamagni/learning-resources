@@ -208,9 +208,33 @@ LIMIT 20;
 
 
 
--- EJERCICIO 5 (Desafío):
+-- EJERCICIO 5:
+-- Muestra accidentes que ocurrieron en intersecciones de 4 vías
+-- (Tipo_Interseccion = 'Four-Way Intersection') con más de 1 muerte.
+-- Muestra estado, ciudad, muertes, hora y clima. Limita a 20.
+
+
+
+-- EJERCICIO 6:
+-- ¿Cuántos accidentes ocurrieron en calles cuyo nombre empieza con "I-"?
+-- (Son Interestatales como I-95, I-10, I-35, etc.)
+-- (Pista: WHERE Calle LIKE 'I-%')
+
+
+
+-- EJERCICIO 7:
+-- Muestra accidentes que NO ocurrieron en los 5 estados más grandes
+-- (California, Texas, Florida, New York, Georgia), que tuvieron
+-- 3 o más muertes y ocurrieron con niebla (Clima = 'Fog').
+-- Muestra estado, ciudad, muertes, hora y luz.
+-- (Pista: usa NOT IN para excluir los estados)
+
+
+
+-- EJERCICIO 8 (Desafío):
 -- ¿Cuáles son las 10 causas de accidente más comunes en accidentes
 -- nocturnos (Hora >= 20 OR Hora <= 5) en zonas urbanas con lluvia?
+-- Muestra causa, total de accidentes y total de muertes.
 
 
 

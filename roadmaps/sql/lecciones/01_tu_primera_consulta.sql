@@ -108,6 +108,42 @@ LIMIT 15;
 
 
 
+-- EJERCICIO 4:
+-- Muestra las columnas Nombre_de_Estado, Hora, Minuto y Muertes
+-- de los primeros 25 accidentes.
+-- Fíjate en los rangos de horas — ¿a qué hora del día ocurren?
+
+
+
+-- EJERCICIO 5:
+-- Muestra las columnas Calle, Nombre_Ruta y Rural_o_Urbano
+-- de los primeros 15 accidentes.
+-- Observa: ¿hay más accidentes en calles rurales o urbanas?
+
+
+
+-- EJERCICIO 6:
+-- Muestra las columnas Latitud y Longitud de los primeros 10 accidentes.
+-- Estas son coordenadas geográficas — podrías buscarlas en Google Maps.
+
+
+
+-- EJERCICIO 7:
+-- Muestra las columnas Nombre_de_Estado, Nombre_Condado, Nombre_Ciudad
+-- y Muertes de los primeros 12 accidentes.
+-- Observa la jerarquía: Estado > Condado > Ciudad.
+
+
+
+-- EJERCICIO 8 (Desafío):
+-- Ejecuta COUNT(*) para contar el total de accidentes.
+-- Ahora intenta lo mismo pero con la columna Nombre_Ciudad:
+--   SELECT COUNT(Nombre_Ciudad) FROM accidentes;
+-- ¿Da el mismo número? ¿Por qué podría ser diferente?
+-- (Pista: COUNT(columna) no cuenta los valores NULL/vacíos)
+
+
+
 -- ============================================================================
 -- 📝 RESUMEN
 -- ============================================================================

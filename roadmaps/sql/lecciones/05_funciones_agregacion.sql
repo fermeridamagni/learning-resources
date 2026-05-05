@@ -205,6 +205,37 @@ ORDER BY total_accidentes DESC;
 
 
 
+-- EJERCICIO 5:
+-- Para cada hora del día, calcula el MIN y MAX de muertes.
+-- ¿Hay alguna hora donde el mínimo sea mayor que 1?
+-- Ordena por hora ascendente.
+
+
+
+-- EJERCICIO 6:
+-- Calcula las estadísticas completas (COUNT, SUM, AVG, MIN, MAX de Muertes)
+-- para los accidentes que involucraron peatones (Peatones >= 1).
+-- No agrupes — muestra un solo resumen general.
+
+
+
+-- EJERCICIO 7:
+-- Para cada tipo de intersección (Tipo_Interseccion), muestra:
+-- - Total de accidentes
+-- - Promedio de vehículos automotores involucrados
+-- - Promedio de muertes
+-- Ordena por promedio de muertes descendente.
+
+
+
+-- EJERCICIO 8 (Desafío):
+-- Compara las estadísticas entre accidentes diurnos (Hora BETWEEN 6 AND 17)
+-- y nocturnos (Hora < 6 OR Hora > 17). No uses CASE aquí — haz
+-- DOS consultas separadas y compara los resultados manualmente.
+-- Para cada una muestra: total accidentes, total muertes, promedio muertes.
+
+
+
 -- ============================================================================
 -- 📝 RESUMEN
 -- ============================================================================
