@@ -1,0 +1,36 @@
+If:
+  PathMatch: .*\.h$
+CompileFlags:
+  Add:
+    - -xc-header
+    - -std=c17
+
+---
+If:
+  PathMatch: .*\.c$
+CompileFlags:
+  Add:
+    - -xc
+    - -std=c17
+
+---
+CompileFlags:
+  Add:
+    - -Wall
+    - -Wextra
+    - -Wpedantic
+    - -Wshadow
+    - -Wconversion
+    - -Iinclude
+    - -I/Volumes/Samsung/Repositories/learning-resources/roadmaps/c/include
+
+Diagnostics:
+  ClangTidy:
+    Add:
+      - bugprone-*
+      - cert-*
+      - performance-*
+      - readability-*
+    Remove:
+      - readability-magic-numbers
+  UnusedIncludes: Strict

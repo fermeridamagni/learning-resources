@@ -1,0 +1,34 @@
+[
+  {
+    "label": "Run (Debug ASan)",
+    "command": "make",
+    "args": ["run"],
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  },
+  {
+    "label": "Build",
+    "command": "make",
+    "args": ["all"],
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  },
+  {
+    "label": "Format Code",
+    "command": "make",
+    "args": ["fmt"],
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  },
+  {
+    "label": "Clean",
+    "command": "make",
+    "args": ["clean"],
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  }
+]

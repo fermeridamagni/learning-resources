@@ -1,0 +1,12 @@
+# Binaries and build artifacts
+bin/
+build/
+*.o
+*.out
+*.exe
+
+# Debug symbols (macOS)
+*.dSYM/
+
+# OS specific files
+.DS_Store
