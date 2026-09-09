@@ -1,63 +1,44 @@
 # Roadmap & Entorno de C (macOS)
 
-Entorno de desarrollo moderno, rápido y minimalista para programar en C usando **Clang**, **Zed**, **AddressSanitizer** y **LLDB**.
+Entorno de desarrollo moderno, modular y rápido para aprender y practicar C en macOS usando **Clang**, **Zed**, **AddressSanitizer** y **LLDB**.
 
 ---
 
-## 🛠️ Estructura del Proyecto
+## 🛠️ Estructura y Funcionamiento
+
+El entorno está preparado tanto para **ejercicios independientes** (cada archivo `.c` con su propio `main`) como para programas modulares con librerías:
 
 ```text
 c/
-├── .clang-format        # Reglas de estilo y formateo automático
-├── .clangd              # Configuración del LSP (diagnósticos, C17, flags)
-├── .gitignore           # Exclusión de binarios y símbolos temporales
+├── .clang-format        # Reglas de estilo y formateo (LLVM, 4 espacios)
+├── .clangd              # Configuración del LSP (C17, flags estrictos)
+├── .gitignore           # Exclusión de binarios y símbolos
 ├── .zed/
-│   └── tasks.json       # Tareas de compilación y ejecución integradas en Zed
-├── Makefile             # Automatización de compilación con ASan
-├── include/             # Archivos de cabecera (.h)
-│   └── utils.h
-└── src/                 # Código fuente (.c)
-    ├── main.c
-    └── utils.c
+│   └── tasks.json       # Tareas integradas para Zed
+├── Makefile             # Compilación multi-ejercicio con AddressSanitizer
+├── include/             # Cabeceras compartidas (.h)
+└── src/                 # Cada archivo .c genera su propio ejecutable en bin/
 ```
 
 ---
 
-## 🚀 Comandos Rápidos
+## 🚀 Comandos Rápidos en Terminal
 
 | Comando | Acción |
 | :--- | :--- |
-| `make` o `make run` | Compila en modo depuración (con **AddressSanitizer**) y ejecuta el binario. |
-| `make release` | Compila la versión optimizada para producción (`-O3`). |
-| `make lldb` | Compila e inicia la depuración paso a paso con **LLDB**. |
-| `make fmt` | Aplica el formateo automático con `clang-format` a todos los `.c` y `.h`. |
-| `make check` | Verifica si el código cumple las reglas de formato sin modificar archivos. |
-| `make clean` | Elimina las carpetas `build/` y `bin/`. |
+| `make` o `make all` | Compila **todos** los ejercicios de `src/` en binarios independientes dentro de `bin/`. |
+| `make run` | Ejecuta automáticamente el **último archivo `.c` modificado**. |
+| `make run FILE=pitagoras` | Compila y ejecuta un ejercicio específico (acepta nombre o ruta). |
+| `make lldb FILE=pitagoras` | Inicia **LLDB** directamente en el ejercicio indicado. |
+| `make fmt` | Formatea todos los `.c` y `.h` usando `clang-format`. |
+| `make clean` | Limpia los binarios en `bin/` y objetos en `build/`. |
 
 ---
 
-## 🧠 Depuración y Manejo de Memoria
+## ⚡ Tareas en Zed (`Cmd + Shift + P` -> `task: spawn`)
 
-### 1. AddressSanitizer (Detección de Fugas y Falsos Punteros)
-Por defecto, el `Makefile` compila con `-fsanitize=address,undefined`. Si accedes a un índice fuera del arreglo, usas memoria liberada o tienes un memory leak, la terminal imprimirá el informe del error y la línea exacta.
-
-### 2. Comandos Esenciales de LLDB
-Si necesitas pausar la ejecución e inspeccionar variables:
-```bash
-make lldb
-(lldb) breakpoint set --name main    # O simplemente: b main
-(lldb) run                           # Inicia el programa
-(lldb) n                             # Next (siguiente línea)
-(lldb) s                             # Step in (entrar a la función)
-(lldb) p variable_nombre             # Imprime el valor de una variable
-(lldb) frame variable                # Muestra todas las variables del scope actual
-(lldb) continue                      # Continuar ejecución
-(lldb) quit                          # Salir de LLDB
-```
-
----
-
-## ⚡ Integración con Zed
-- **Autocompletado y Tipado**: Controlado automáticamente por `clangd` (usando `.clangd`).
-- **Formateo al Guardar**: Configurado mediante `clang-format` (basado en `.clang-format`).
-- **Tareas**: Ejecuta las tareas configuradas desde la paleta de comandos de Zed (`Cmd + Shift + P` -> `task: spawn`).
+1. **`C: Run Active File`**: Compila y corre el archivo que tengas abierto actualmente en el editor (usando `$ZED_FILE`).
+2. **`C: Build All Exercises`**: Compila todos los `.c` de la carpeta `src/`.
+3. **`C: Debug Active File (LLDB)`**: Abre el depurador LLDB para el archivo activo.
+4. **`C: Format Code`**: Aplica `clang-format` a todo el código.
+5. **`C: Clean Binaries`**: Limpia los ejecutables compilados.

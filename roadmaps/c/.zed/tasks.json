@@ -1,32 +1,45 @@
 [
   {
-    "label": "Run (Debug ASan)",
+    "label": "C: Run Active File",
     "command": "make",
-    "args": ["run"],
+    "args": ["-C", "/Volumes/Samsung/Repositories/learning-resources/roadmaps/c", "run", "FILE=$ZED_FILE"],
+    "cwd": "/Volumes/Samsung/Repositories/learning-resources/roadmaps/c",
     "use_new_terminal": false,
     "allow_concurrent_runs": false,
     "reveal": "always"
   },
   {
-    "label": "Build",
+    "label": "C: Build All Exercises",
     "command": "make",
-    "args": ["all"],
+    "args": ["-C", "/Volumes/Samsung/Repositories/learning-resources/roadmaps/c", "all"],
+    "cwd": "/Volumes/Samsung/Repositories/learning-resources/roadmaps/c",
     "use_new_terminal": false,
     "allow_concurrent_runs": false,
     "reveal": "always"
   },
   {
-    "label": "Format Code",
+    "label": "C: Debug Active File (LLDB)",
     "command": "make",
-    "args": ["fmt"],
+    "args": ["-C", "/Volumes/Samsung/Repositories/learning-resources/roadmaps/c", "lldb", "FILE=$ZED_FILE"],
+    "cwd": "/Volumes/Samsung/Repositories/learning-resources/roadmaps/c",
     "use_new_terminal": false,
     "allow_concurrent_runs": false,
     "reveal": "always"
   },
   {
-    "label": "Clean",
+    "label": "C: Format Code",
     "command": "make",
-    "args": ["clean"],
+    "args": ["-C", "/Volumes/Samsung/Repositories/learning-resources/roadmaps/c", "fmt"],
+    "cwd": "/Volumes/Samsung/Repositories/learning-resources/roadmaps/c",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  },
+  {
+    "label": "C: Clean Binaries",
+    "command": "make",
+    "args": ["-C", "/Volumes/Samsung/Repositories/learning-resources/roadmaps/c", "clean"],
+    "cwd": "/Volumes/Samsung/Repositories/learning-resources/roadmaps/c",
     "use_new_terminal": false,
     "allow_concurrent_runs": false,
     "reveal": "always"
