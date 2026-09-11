@@ -2,8 +2,8 @@
   {
     "label": "C: Run Active File",
     "command": "make",
-    "args": ["-C", "/Volumes/Samsung/Repositories/learning-resources/roadmaps/c", "run", "FILE=$ZED_FILE"],
-    "cwd": "/Volumes/Samsung/Repositories/learning-resources/roadmaps/c",
+    "args": ["-C", "/Users/fermeridamagni/Repositories/learning-resources/roadmaps/c", "run", "FILE=$ZED_FILE"],
+    "cwd": "/Users/fermeridamagni/Repositories/learning-resources/roadmaps/c",
     "use_new_terminal": false,
     "allow_concurrent_runs": false,
     "reveal": "always"
@@ -11,8 +11,8 @@
   {
     "label": "C: Build All Exercises",
     "command": "make",
-    "args": ["-C", "/Volumes/Samsung/Repositories/learning-resources/roadmaps/c", "all"],
-    "cwd": "/Volumes/Samsung/Repositories/learning-resources/roadmaps/c",
+    "args": ["-C", "/Users/fermeridamagni/Repositories/learning-resources/roadmaps/c", "all"],
+    "cwd": "/Users/fermeridamagni/learning-resources/roadmaps/c",
     "use_new_terminal": false,
     "allow_concurrent_runs": false,
     "reveal": "always"
@@ -20,8 +20,8 @@
   {
     "label": "C: Debug Active File (LLDB)",
     "command": "make",
-    "args": ["-C", "/Volumes/Samsung/Repositories/learning-resources/roadmaps/c", "lldb", "FILE=$ZED_FILE"],
-    "cwd": "/Volumes/Samsung/Repositories/learning-resources/roadmaps/c",
+    "args": ["-C", "/Users/fermeridamagni/Repositories/learning-resources/roadmaps/c", "lldb", "FILE=$ZED_FILE"],
+    "cwd": "/Users/fermeridamagni/Repositories/learning-resources/roadmaps/c",
     "use_new_terminal": false,
     "allow_concurrent_runs": false,
     "reveal": "always"
@@ -29,8 +29,8 @@
   {
     "label": "C: Format Code",
     "command": "make",
-    "args": ["-C", "/Volumes/Samsung/Repositories/learning-resources/roadmaps/c", "fmt"],
-    "cwd": "/Volumes/Samsung/Repositories/learning-resources/roadmaps/c",
+    "args": ["-C", "/Users/fermeridamagni/Repositories/learning-resources/roadmaps/c", "fmt"],
+    "cwd": "/Users/fermeridamagni/Repositories/learning-resources/roadmaps/c",
     "use_new_terminal": false,
     "allow_concurrent_runs": false,
     "reveal": "always"
@@ -38,8 +38,8 @@
   {
     "label": "C: Clean Binaries",
     "command": "make",
-    "args": ["-C", "/Volumes/Samsung/Repositories/learning-resources/roadmaps/c", "clean"],
-    "cwd": "/Volumes/Samsung/Repositories/learning-resources/roadmaps/c",
+    "args": ["-C", "/Users/fermeridamagni/Repositories/learning-resources/roadmaps/c", "clean"],
+    "cwd": "/Users/fermeridamagni/Repositories/learning-resources/roadmaps/c",
     "use_new_terminal": false,
     "allow_concurrent_runs": false,
     "reveal": "always"
