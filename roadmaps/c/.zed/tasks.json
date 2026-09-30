@@ -12,7 +12,7 @@
     "label": "C: Build All Exercises",
     "command": "make",
     "args": ["-C", "/Users/fermeridamagni/Repositories/learning-resources/roadmaps/c", "all"],
-    "cwd": "/Users/fermeridamagni/learning-resources/roadmaps/c",
+    "cwd": "/Users/fermeridamagni/Repositories/learning-resources/roadmaps/c",
     "use_new_terminal": false,
     "allow_concurrent_runs": false,
     "reveal": "always"
