@@ -15,9 +15,9 @@ DEBUG_FLAGS = -g3 -O0 -fsanitize=address,undefined -fno-omit-frame-pointer
 RELEASE_FLAGS = -O3 -DNDEBUG
 LDFLAGS = -lm
 
-# All C and C++ source files in src/
-C_SRCS = $(wildcard $(SRC_DIR)/*.c)
-CPP_SRCS = $(wildcard $(SRC_DIR)/*.cpp)
+# All C and C++ source files in src/ (including subdirectories)
+C_SRCS = $(shell find $(SRC_DIR) -name '*.c')
+CPP_SRCS = $(shell find $(SRC_DIR) -name '*.cpp')
 SRCS = $(C_SRCS) $(CPP_SRCS)
 
 # Standalone executables: each source file produces its own binary in bin/
@@ -34,11 +34,13 @@ all: $(TARGETS)
 
 # Rule to compile any src/%.c into bin/%
 $(BIN_DIR)/%: $(SRC_DIR)/%.c $(HEADERS) | $(BIN_DIR) $(BUILD_DIR)
+	@mkdir -p $(dir $@)
 	@echo "==> Compilando C $< -> $@"
 	@$(CC) $(CFLAGS) $(DEBUG_FLAGS) $< -o $@ $(LDFLAGS)
 
 # Rule to compile any src/%.cpp into bin/%
 $(BIN_DIR)/%: $(SRC_DIR)/%.cpp $(HEADERS) | $(BIN_DIR) $(BUILD_DIR)
+	@mkdir -p $(dir $@)
 	@echo "==> Compilando C++ $< -> $@"
 	@$(CXX) $(CXXFLAGS) $(DEBUG_FLAGS) $< -o $@ $(LDFLAGS)
 
@@ -46,14 +48,15 @@ $(BIN_DIR) $(BUILD_DIR):
 	@mkdir -p $@
 
 # Determine target for 'make run'
-# If FILE is provided (e.g. FILE=pitagoras, FILE=src/pitagoras.c, or $ZED_FILE)
-# strip path and extension.
+# If FILE is provided (e.g. FILE=pitagoras, FILE=src/lista-1/problema-00.c, or $ZED_FILE)
+# preserve any subdirectory under src/ and strip the extension.
 # Otherwise, default to the most recently modified source file in src/
 ifeq ($(FILE),)
-  LATEST_SRC := $(shell ls -t $(SRC_DIR)/*.c $(SRC_DIR)/*.cpp 2>/dev/null | head -n 1)
-  TARGET_NAME := $(basename $(notdir $(LATEST_SRC)))
+  LATEST_SRC := $(shell ls -t $(SRCS) 2>/dev/null | head -n 1)
+  TARGET_NAME := $(basename $(patsubst $(SRC_DIR)/%,%,$(LATEST_SRC)))
 else
-  TARGET_NAME := $(basename $(notdir $(FILE)))
+  CLEAN_FILE := $(shell printf '%s\n' '$(FILE)' | sed -E 's|^.*/$(SRC_DIR)/||; s|^\./||; s|^$(SRC_DIR)/||')
+  TARGET_NAME := $(basename $(CLEAN_FILE))
 endif
 
 # Run target
